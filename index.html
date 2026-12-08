@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#f4f2ec"><link rel="manifest" href="./manifest.webmanifest"><title>Kai — Weekly Budget</title>
+<style>
+:root{--bg:#f4f2ec;--card:#fffefa;--ink:#242722;--muted:#77796f;--line:#e5e2d8;--accent:#425b4a;--soft:#e8eee7;--warn:#a45a36}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 14px;background:var(--accent);color:white;font-weight:650}button.secondary{background:var(--soft);color:var(--ink)}button.ghost{background:transparent;color:var(--muted);padding:8px}input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fffefa;color:var(--ink)}label{font-size:12px;color:var(--muted);display:block;margin-bottom:6px}.wrap{max-width:760px;margin:auto;padding:18px 15px 95px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 20px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}h1{font-size:27px;letter-spacing:-.04em;margin:3px 0}h2{font-size:17px;margin:0 0 14px}p{margin:5px 0;color:var(--muted)}.pill{background:var(--soft);color:var(--accent);padding:6px 10px;border-radius:99px;font-size:12px;font-weight:700}.hero{background:var(--accent);color:white;border-radius:22px;padding:21px;margin-bottom:13px}.hero p{color:#dce5dc}.hero .amount{font-size:37px;font-weight:750;letter-spacing:-.04em;margin:8px 0}.hero .smallrow{display:flex;justify-content:space-between;font-size:13px;color:#dce5dc}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.stat{font-size:22px;font-weight:750;margin-top:4px;letter-spacing:-.03em}.muted{color:var(--muted);font-size:12px}.bar{height:7px;background:#e9e7df;border-radius:9px;overflow:hidden;margin-top:9px}.bar span{display:block;height:100%;background:var(--accent);border-radius:9px}.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.budgetrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.budgetrow:last-child{border:0}.budgetrow strong{display:block;font-size:14px}.budgetrow small{display:block;color:var(--muted);font-size:12px}.money{font-weight:750;font-variant-numeric:tabular-nums}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}.nav{position:fixed;bottom:0;left:0;right:0;background:#fffefaed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:4px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:5}.nav button{flex:1;max-width:180px;background:transparent;color:var(--muted);padding:9px 4px;font-size:12px}.nav button.active{background:var(--soft);color:var(--accent)}.hidden{display:none!important}.tx{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.tx:last-child{border:0}.tx .desc{font-weight:650}.tx small{display:block;color:var(--muted);font-size:12px}.tx .minus{color:var(--warn);font-weight:700}.empty{padding:18px;text-align:center;color:var(--muted)}.notice{background:#f7eadf;color:#794a30;padding:12px;border-radius:12px;font-size:13px}.checkrow{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.checkrow input{width:18px;height:18px;accent-color:var(--accent)}.checkrow label{margin:0;color:var(--ink);font-size:14px;flex:1}.tabtitle{margin:24px 0 8px}.tiny{font-size:11px;color:var(--muted)}@media(min-width:650px){.wrap{padding-top:28px}.grid{grid-template-columns:repeat(4,1fr)}.hero{padding:26px}.fieldgrid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div><div class="eyebrow">PERSONAL SYSTEM · OFFLINE FIRST</div><h1>Kai's weekly reset</h1><p>Spend with intention. Train consistently.</p></div><span class="pill" id="weekPill">THIS WEEK</span></header>
+<section id="home">
+<div class="hero"><div class="eyebrow" style="color:#dce5dc">AVAILABLE TO PLAN</div><div class="amount" id="remaining">₱0</div><div class="smallrow"><span id="allowanceLabel">Allowance ₱0</span><span id="allocatedLabel">₱0 planned</span></div><div class="bar" style="background:#617768"><span id="heroBar" style="background:#e9eee7;width:0%"></span></div></div>
+<div class="grid">
+<div class="card" style="margin:0"><div class="muted">Spent this week</div><div class="stat" id="spent">₱0</div></div>
+<div class="card" style="margin:0"><div class="muted">Food budget</div><div class="stat" id="foodStat">₱0</div></div>
+<div class="card" style="margin:0"><div class="muted">Gym + fares</div><div class="stat" id="gymStat">₱0</div></div>
+<div class="card" style="margin:0"><div class="muted">Buffer / savings</div><div class="stat" id="bufferStat">₱0</div></div>
+</div>
+<div class="card"><div class="sectionhead"><h2>Weekly setup</h2><span class="muted">Change anytime</span></div>
+<div class="fieldgrid">
+<div><label>Allowance received (₱)</label><input id="allowance" type="number" min="0" step="50" value="1500"></div>
+<div><label>Network load due this week (₱)</label><input id="network" type="number" min="0" step="5" value="195"></div>
+<div><label>Other fixed costs (₱)</label><input id="other" type="number" min="0" step="5" value="0"></div>
+<div><label>Breakfast per day (₱)</label><input id="breakfast" type="number" min="0" step="5" value="35"></div>
+<div><label>Lunch per day (₱)</label><input id="lunch" type="number" min="0" step="5" value="55"></div>
+<div><label>Dinner per day (₱)</label><input id="dinner" type="number" min="0" step="5" value="55"></div>
+<div><label>Snack budget per day (₱)</label><input id="snacks" type="number" min="0" step="5" value="10"></div>
+<div><label>Gym days this week</label><select id="gymdays"><option value="3">3 days</option><option value="2">2 days</option><option value="1">1 day</option><option value="0">0 days</option></select></div>
+<div><label>Buy gym water?</label><select id="water"><option value="0">Bring from home (₱0)</option><option value="84">Buy 3 bottles (₱84)</option><option value="28">Buy 1 bottle (₱28)</option></select></div>
+</div><div class="actions" style="margin-top:13px"><button id="recalc">Organise my budget</button><button class="secondary" id="reset">Reset inputs</button></div><p class="tiny" style="margin-top:10px">Meal prices are editable estimates, not fixed market prices. Set them to what you actually pay.</p></div>
+<div class="card"><div class="sectionhead"><h2>Suggested allocation</h2><span class="pill" id="status">Balanced</span></div><div id="allocations"></div><div id="warning" style="margin-top:10px"></div></div>
+<div class="card"><div class="sectionhead"><h2>Daily rhythm</h2><span class="muted">School 1:30–7:30 PM</span></div><div id="routine"></div></div>
+</section>
+<section id="expenses" class="hidden">
+<div class="sectionhead"><div><div class="eyebrow">TRACK WHAT ACTUALLY HAPPENED</div><h2>Expense log</h2></div><button id="export" class="secondary">Export CSV</button></div>
+<div class="card"><div class="fieldgrid"><div><label>Expense</label><input id="txName" placeholder="e.g. rice + eggs"></div><div><label>Amount (₱)</label><input id="txAmount" type="number" min="0" step="1" placeholder="45"></div><div><label>Category</label><select id="txCat"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option><option>Transport</option><option>Gym fee</option><option>Network</option><option>Coffee</option><option>School</option><option>Other</option></select></div></div><button id="addTx" style="width:100%;margin-top:12px">Add expense</button></div>
+<div class="card"><div class="sectionhead"><h2>This week's transactions</h2><button class="ghost" id="clearTx">Clear log</button></div><div id="txList"></div></div>
+</section>
+<section id="routinePage" class="hidden">
+<div class="eyebrow">KEEP IT SIMPLE</div><h2 class="tabtitle">Weekly routine</h2>
+<div class="card"><div class="sectionhead"><h2>Daily checklist</h2><span id="checksCount" class="muted">0/8</span></div><div id="checks"></div><button class="secondary" id="resetChecks" style="width:100%;margin-top:12px">Reset today's checklist</button></div>
+<div class="card"><h2>Weekly training split</h2><div id="split"></div></div>
+<div class="card"><h2>Simple protein options</h2><p>Choose what you enjoy and what is available. No tofu and no strict meal plan.</p><div class="budgetrow"><div><strong>Eggs</strong><small>Boiled or fried with rice</small></div></div><div class="budgetrow"><div><strong>Sardines or tuna</strong><small>Serve with rice or bread</small></div></div><div class="budgetrow"><div><strong>Hotdog</strong><small>Convenient sometimes; rotate with other proteins</small></div></div><div class="budgetrow"><div><strong>Chicken, fish, monggo or milk</strong><small>Use when affordable and available</small></div></div><p class="tiny">Aim to include a protein source in regular meals. The app does not prescribe a medical or weight-based protein target.</p></div>
+</section>
+<section id="settings" class="hidden">
+<div class="eyebrow">YOUR DATA STAYS ON THIS DEVICE</div><h2 class="tabtitle">Settings & backup</h2>
+<div class="card"><h2>Data tools</h2><p>Use export to save a backup. Browser storage can be cleared by your device, so keep backups.</p><div class="actions" style="margin-top:12px"><button id="backup">Download backup</button><button class="secondary" id="restoreBtn">Import backup</button><input id="restoreFile" class="hidden" type="file" accept="application/json"></div><button id="wipe" class="secondary" style="width:100%;margin-top:10px">Delete all app data</button></div>
+<div class="card"><h2>Budget assumptions</h2><p>School fare ₱11 each way; gym fare ₱12 to gym and ₱15 home; gym fee ₱50; coffee ₱4/day; oat cookies ₱25 per gym day; bottled water ₱28 if purchased.</p><p>Three gym days plus four no-gym school days gives transport of ₱202 per week. You can edit allowance, meal costs, network reserve and gym-day count above.</p></div>
+</section>
+</div>
+<nav class="nav"><button class="active" data-tab="home">Overview</button><button data-tab="expenses">Expenses</button><button data-tab="routinePage">Routine</button><button data-tab="settings">Backup</button></nav>
+<script>
+const $=id=>document.getElementById(id), money=n=>'₱'+Math.round(n).toLocaleString('en-PH');
+const defaults={allowance:1500,network:195,other:0,breakfast:35,lunch:55,dinner:55,snacks:10,gymdays:3,water:0};
+let state={...defaults,transactions:[],checks:{},weekKey:weekKey()};
+function weekKey(){let d=new Date(),day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.toISOString().slice(0,10)}
+function save(){try{localStorage.setItem('kaiBudgetApp',JSON.stringify(state))}catch(e){}}
+function load(){try{let x=JSON.parse(localStorage.getItem('kaiBudgetApp'));if(x)state={...state,...x}}catch(e){}}
+function val(k){return Math.max(0,Number($(k).value)||0)}
+function calc(){
+ Object.keys(defaults).forEach(k=>{if($(k))state[k]=val(k)});save();
+ let gd=state.gymdays,nd=7-gd,transport=gd*38+nd*22,gym=gd*50,cookie=gd*25,coffee=28,network=state.network,food=7*(state.breakfast+state.lunch+state.dinner+state.snacks),water=state.water,other=state.other;
+ let fixed=transport+gym+cookie+coffee+network+water+other,need=fixed+food,remaining=state.allowance-need;
+ $('remaining').textContent=money(Math.max(0,state.allowance-(transport+gym+cookie+coffee+network+water+other)));
+ $('allowanceLabel').textContent='Allowance '+money(state.allowance);
+ $('allocatedLabel').textContent=money(need)+' planned incl. meals';
+ $('spent').textContent=money(state.transactions.reduce((a,t)=>a+t.amount,0));
+ $('foodStat').textContent=money(food);
+ $('gymStat').textContent=money(transport+gym+cookie+water);
+ $('bufferStat').textContent=money(remaining);
+ $('heroBar').style.width=Math.min(100,Math.max(0,(need/Math.max(1,state.allowance))*100))+'%';
+ $('status').textContent=remaining<0?'Over budget':remaining<100?'Tight':'Balanced';
+ $('status').style.background=remaining<0?'#f7e4da':'var(--soft)';$('status').style.color=remaining<0?'#984f2e':'var(--accent)';
+ const rows=[['Meals','Breakfast, lunch, dinner + snacks',food],['Transport','School + gym travel',transport],['Gym fees',gd+' sessions',gym],['Pre-workout cookies',gd+' gym days',cookie],['Morning coffee','₱4 × 7 days',coffee],['Network reserve','Load due this week',network],['Gym water',water?'Bottled water':'Bring from home',water],['Other fixed costs','Editable',other],['Remaining after plan','Savings / shortfall',remaining]];
+ $('allocations').innerHTML=rows.map((r,i)=>`<div class="budgetrow"><div><strong>${r[0]}</strong><small>${r[1]}</small></div><span class="money" style="color:${i===8&&remaining<0?'var(--warn)':'inherit'}">${i===8?(remaining<0?'−'+money(-remaining):money(remaining)):money(r[2])}</span></div>`).join('');
+ $('warning').innerHTML=remaining<0?`<div class="notice">This plan is over allowance by ${money(-remaining)}. Reduce optional costs or meal estimates, but don't skip meals. If this is your real food budget, plan fewer paid gym sessions temporarily or ask for support rather than going hungry.</div>`: `<p class="muted">After planned meals and fixed costs, about ${money(remaining)} remains for school needs, emergencies and savings.</p>`;
+ renderTransactions();
+}
+function renderTransactions(){let ts=state.transactions||[];$('txList').innerHTML=ts.length?ts.slice().reverse().map(t=>`<div class="tx"><div><div class="desc">${esc(t.name)}</div><small>${esc(t.category)} · ${esc(t.date)}</small></div><div class="minus">−${money(t.amount)}</div></div>`).join(''):'<div class="empty">No expenses logged yet.</div>'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const routine=[['7:30 AM','Wake, hygiene, water'],['8:00 AM','Bitter coffee (₱4) + breakfast'],['9:00 AM','One priority assignment / study block'],['11:00 AM','Lunch'],['11:45 AM','Pack bag, check wallet and fares'],['12:15 PM','Leave for school (adjust to commute)'],['1:30–7:30 PM','Classes; snack and water during a break'],['After class','Gym on Mon/Wed/Sat; otherwise travel home'],['After workout','Dinner, shower, prepare tomorrow'],['10:45–11:15 PM','Wind down and sleep target']];
+$('routine').innerHTML=routine.map(r=>`<div class="budgetrow"><div><strong>${r[0]}</strong><small>${r[1]}</small></div></div>`).join('');
+const split=[['Monday','Gym · Back, shoulders & biceps'],['Tuesday','Home · Arms and core'],['Wednesday','Gym · Legs & glutes'],['Thursday','Home · Back, shoulders & arms'],['Friday','Rest / recovery'],['Saturday','Gym · Back, shoulders & arms'],['Sunday','Mobility or rest']];
+$('split').innerHTML=split.map(r=>`<div class="budgetrow"><div><strong>${r[0]}</strong><small>${r[1]}</small></div></div>`).join('');
+const checklist=['Morning coffee + breakfast','Drink water','Eat lunch','Pack school/gym essentials','Attend classes / priority task','Follow today’s workout or recovery','Log expenses','Prepare for tomorrow'];
+function renderChecks(){let n=0;$('checks').innerHTML=checklist.map((x,i)=>{let c=!!state.checks[i];if(c)n++;return `<div class="checkrow"><input type="checkbox" data-check="${i}" ${c?'checked':''}><label>${x}</label></div>`}).join('');$('checksCount').textContent=n+'/'+checklist.length}
+$('checks').addEventListener('change',e=>{if(e.target.dataset.check!==undefined){state.checks[e.target.dataset.check]=e.target.checked;save();renderChecks()}});
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));['home','expenses','routinePage','settings'].forEach(s=>$(s).classList.toggle('hidden',s!==b.dataset.tab));}));
+$('recalc').onclick=calc;
+$('reset').onclick=()=>{Object.keys(defaults).forEach(k=>$(k).value=defaults[k]);calc()};
+$('addTx').onclick=()=>{let name=$('txName').value.trim(),amount=Math.max(0,Number($('txAmount').value)||0);if(!name||!amount)return;state.transactions.push({name,amount,category:$('txCat').value,date:new Date().toLocaleDateString()});$('txName').value='';$('txAmount').value='';save();calc()};
+$('clearTx').onclick=()=>{if(confirm('Clear all logged expenses?')){state.transactions=[];save();calc()}};
+$('export').onclick=()=>{let csv='Date,Expense,Category,Amount\\n'+state.transactions.map(t=>[t.date,'"'+t.name.replaceAll('"','""')+'"',t.category,t.amount].join(',')).join('\\n');download('kai-expenses.csv',csv,'text/csv')};
+function download(name,data,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$('backup').onclick=()=>download('kai-budget-backup.json',JSON.stringify(state,null,2),'application/json');
+$('restoreBtn').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{state={...defaults,...JSON.parse(await f.text())};Object.keys(defaults).forEach(k=>$(k).value=state[k]);save();calc();renderChecks();alert('Backup imported.')}catch(err){alert('Could not read this backup file.')}};
+$('wipe').onclick=()=>{if(confirm('Delete all budget data on this device? This cannot be undone.')){localStorage.removeItem('kaiBudgetApp');state={...defaults,transactions:[],checks:{}};Object.keys(defaults).forEach(k=>$(k).value=state[k]);save();calc();renderChecks()}};
+load();Object.keys(defaults).forEach(k=>$(k).value=state[k]);calc();renderChecks();
+</script><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(()=>{});}</script></body></html>

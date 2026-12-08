@@ -1,0 +1,9 @@
+{
+  "name": "Kai's Weekly Reset",
+  "short_name": "Kai Budget",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f2ec",
+  "theme_color": "#425b4a",
+  "description": "Offline-first student budget and workout planner"
+}
